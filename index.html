@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b12">
+<title>Nordwerk Ops — Dedizierte internationale Teams &amp; operative Skalierung</title>
+<meta name="description" content="Wir stellen geprüfte Fachkräfte und dedizierte Remote-Einheiten für Ihr Tagesgeschäft bereit – voll integriert in Ihre Prozesse, steuerbar wie interne Abteilungen und flexibel in der Skalierung.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nordwerk Ops — Dedizierte internationale Teams &amp; operative Skalierung">
+<meta property="og:description" content="Wir stellen geprüfte Fachkräfte und dedizierte Remote-Einheiten für Ihr Tagesgeschäft bereit – voll integriert in Ihre Prozesse, steuerbar wie interne Abteilungen und flexibel in der Skalierung.">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b12'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#070b12;
+  --bg-2:#0a0f1a;
+  --surface:rgba(255,255,255,.028);
+  --surface-2:rgba(255,255,255,.055);
+  --text:#f4f7fc;
+  --muted:#99a7bf;
+  --muted-2:#6f7f99;
+  --accent:#38bdf8;
+  --accent-deep:#4f7cf7;
+  --accent-2:#2ee08a;
+  --border:rgba(255,255,255,.085);
+  --border-strong:rgba(255,255,255,.16);
+  --ring:rgba(56,189,248,.55);
+  --shadow-lg:0 24px 60px -28px rgba(0,0,0,.85);
+  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px;
+  --pad:clamp(20px,5vw,28px);
+  --sect:clamp(68px,9vw,112px);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html:focus-within{scroll-behavior:smooth}
+body{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-feature-settings:"cv11","ss01","liga","kern";
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+/* Tiefenebene: Raster + zwei weiche Lichter, rein per CSS, keine Bilddateien */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 82% -8%,rgba(56,189,248,.16),transparent 62%),
+    radial-gradient(760px 520px at 8% 8%,rgba(79,124,247,.13),transparent 60%),
+    radial-gradient(1100px 700px at 50% 112%,rgba(46,224,138,.07),transparent 62%),
+    var(--bg);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 85% 60% at 50% 0%,#000 25%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 85% 60% at 50% 0%,#000 25%,transparent 78%);
+}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--ring);outline-offset:3px;border-radius:6px}
+::selection{background:rgba(56,189,248,.26)}
+
+.container{width:100%;max-width:1160px;margin-inline:auto;padding-inline:var(--pad)}
+
+/* ---------- Kopfzeile ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(7,11,18,.62);
+  backdrop-filter:blur(16px) saturate(150%);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid transparent;
+  transition:background .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.site-header.is-stuck{
+  background:rgba(7,11,18,.9);
+  border-bottom-color:var(--border);
+  box-shadow:0 10px 34px -22px rgba(0,0,0,.95);
+}
+.nav{display:flex;align-items:center;gap:20px;height:74px}
+.brand{
+  display:inline-flex;align-items:center;gap:11px;
+  font-weight:650;font-size:1.06rem;letter-spacing:-.01em;
+  margin-inline-end:auto;flex-shrink:0;
+}
+.brand-dot{
+  position:relative;width:11px;height:11px;border-radius:50%;flex:0 0 auto;
+  background:linear-gradient(145deg,var(--accent),var(--accent-deep));
+  box-shadow:0 0 0 4px rgba(56,189,248,.13),0 0 18px rgba(56,189,248,.65);
+}
+.brand-dot::after{
+  content:"";position:absolute;inset:-7px;border-radius:50%;
+  border:1px solid rgba(56,189,248,.35);
+  animation:pulse 3.6s ease-out infinite;
+}
+@keyframes pulse{0%{transform:scale(.72);opacity:.9}70%,100%{transform:scale(1.3);opacity:0}}
+.nav-links{display:flex;gap:4px}
+.nav-links a{
+  position:relative;padding:9px 14px;border-radius:999px;
+  color:var(--muted);font-size:.945rem;font-weight:500;
+  transition:color .18s ease,background-color .18s ease;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:5px;height:1.5px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-deep));
+  transform:scaleX(0);transform-origin:left;transition:transform .26s cubic-bezier(.2,.7,.2,1);
+}
+.nav-links a:hover{color:var(--text);background:var(--surface)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{margin-left:8px}
+
+/* Mobiles Menü — vorher waren die Links unter 760 px komplett unerreichbar */
+.burger{
+  display:none;width:44px;height:44px;flex:0 0 auto;
+  align-items:center;justify-content:center;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  color:var(--text);cursor:pointer;transition:background .2s ease,border-color .2s ease;
+}
+.burger:hover{background:var(--surface-2);border-color:var(--border-strong)}
+.burger span{position:relative;display:block;width:17px;height:1.6px;background:currentColor;border-radius:2px;transition:transform .26s ease,opacity .2s ease}
+.burger span::before,.burger span::after{
+  content:"";position:absolute;left:0;width:17px;height:1.6px;background:currentColor;border-radius:2px;
+  transition:transform .26s cubic-bezier(.2,.7,.2,1),top .2s ease;
+}
+.burger span::before{top:-5.5px}
+.burger span::after{top:5.5px}
+.nav.is-open .burger span{background:transparent}
+.nav.is-open .burger span::before{top:0;transform:rotate(45deg)}
+.nav.is-open .burger span::after{top:0;transform:rotate(-45deg)}
+
+/* ---------- Schrift-Skala ---------- */
+h1,h2,h3{letter-spacing:-.022em;line-height:1.14;font-weight:640;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.2vw,3.65rem);letter-spacing:-.032em;max-width:19ch}
+h2{font-size:clamp(1.62rem,3.3vw,2.4rem)}
+h3{font-size:1.1rem;letter-spacing:-.014em}
+p{text-wrap:pretty}
+
+/* ---------- Knöpfe ---------- */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 22px;border-radius:12px;border:1px solid transparent;
+  font:inherit;font-size:.95rem;font-weight:600;letter-spacing:-.005em;
+  cursor:pointer;white-space:nowrap;isolation:isolate;
+  transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,background-color .2s ease,border-color .2s ease;
+}
+.btn svg{width:15px;height:15px;transition:transform .22s cubic-bezier(.2,.7,.2,1)}
+.btn-primary{
+  color:#041018;
+  background:linear-gradient(135deg,#7fd8fd,var(--accent) 48%,var(--accent-deep));
+  box-shadow:0 10px 26px -12px rgba(56,189,248,.6),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(56,189,248,.72),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-primary:hover svg{transform:translateX(3px)}
+.btn-secondary{
+  color:var(--text);background:var(--surface);border-color:var(--border);
+  backdrop-filter:blur(8px);
+}
+.btn-secondary:hover{transform:translateY(-2px);background:var(--surface-2);border-color:var(--border-strong)}
+.btn-secondary:hover svg{transform:translateY(2px)}
+.btn:active{transform:translateY(0)}
+.nav .btn{padding:10px 17px;font-size:.9rem}
+
+/* ---------- Hero ---------- */
+.hero{padding:clamp(56px,8vw,96px) 0 var(--sect)}
+.badge{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 14px 7px 11px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(56,189,248,.14),rgba(56,189,248,.07));
+  border:1px solid rgba(56,189,248,.26);
+  color:#9fdcfb;font-size:.8rem;font-weight:600;letter-spacing:.01em;
+  margin-bottom:26px;
+}
+.badge::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-2);
+  box-shadow:0 0 10px var(--accent-2);flex:0 0 auto;
+}
+.hero h1{
+  background:linear-gradient(176deg,#ffffff 32%,#b8c9e4);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:22px;
+}
+.hero-lede{color:var(--muted);font-size:clamp(1.04rem,1.6vw,1.19rem);max-width:60ch;margin-bottom:34px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-bottom:clamp(48px,7vw,72px)}
+
+/* ---------- Kennzahlen ---------- */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
+.metric-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  border:1px solid var(--border);border-radius:var(--r-md);
+  padding:22px 22px 20px;
+  transition:transform .26s cubic-bezier(.2,.7,.2,1),border-color .26s ease,box-shadow .26s ease;
+}
+.metric-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(56,189,248,.85),transparent);
+  opacity:.5;transition:opacity .26s ease;
+}
+.metric-card:hover{transform:translateY(-3px);border-color:var(--border-strong);box-shadow:var(--shadow-lg)}
+.metric-card:hover::before{opacity:1}
+.metric-value{
+  font-size:clamp(1.5rem,2.4vw,1.78rem);font-weight:680;letter-spacing:-.028em;line-height:1.2;
+  background:linear-gradient(120deg,#ffffff,#a8cdf0);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.metric-label{color:var(--muted-2);font-size:.9rem;line-height:1.5;margin-top:7px}
+
+/* ---------- Abschnitte ---------- */
+section{padding:var(--sect) 0}
+.section-head{max-width:62ch;margin-bottom:clamp(34px,5vw,52px)}
+.section-head h2{margin-bottom:14px}
+.section-head p{color:var(--muted);font-size:1.03rem}
+
+/* ---------- Leistungskarten ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(288px,1fr));gap:18px}
+.card{
+  position:relative;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.014));
+  border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:28px 26px 26px;
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .3s ease;
+}
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(420px 220px at 50% -10%,rgba(56,189,248,.14),transparent 70%);
+  opacity:0;transition:opacity .3s ease;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.34);box-shadow:var(--shadow-lg)}
+.card:hover::after{opacity:1}
+.card-icon{
+  display:grid;place-items:center;width:46px;height:46px;border-radius:13px;margin-bottom:18px;
+  background:linear-gradient(145deg,rgba(56,189,248,.2),rgba(79,124,247,.1));
+  border:1px solid rgba(56,189,248,.26);
+  color:var(--accent);
+}
+.card-icon svg{width:21px;height:21px}
+.card h3{margin-bottom:9px}
+.card>p{color:var(--muted);font-size:.955rem;margin-bottom:18px}
+.card ul{display:grid;gap:10px;margin-top:auto;padding-top:17px;border-top:1px solid var(--border)}
+.card li{position:relative;padding-left:27px;font-size:.915rem;color:#dbe4f2;line-height:1.5}
+.card li::before{
+  content:"";position:absolute;left:0;top:.28em;width:17px;height:17px;border-radius:50%;
+  background:rgba(46,224,138,.14);border:1px solid rgba(46,224,138,.32);
+}
+.card li::after{
+  content:"";position:absolute;left:5px;top:.62em;width:7px;height:3.5px;
+  border-left:1.6px solid var(--accent-2);border-bottom:1.6px solid var(--accent-2);
+  transform:rotate(-45deg);
+}
+
+/* ---------- Ablauf als Zeitstrahl ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:18px;position:relative}
+.step{
+  position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  border:1px solid var(--border);border-radius:var(--r-md);
+  padding:24px 22px;
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .28s ease,box-shadow .28s ease;
+}
+.step:hover{transform:translateY(-3px);border-color:var(--border-strong);box-shadow:var(--shadow-lg)}
+.step-num{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.735rem;font-weight:700;letter-spacing:.14em;
+  color:var(--accent);margin-bottom:13px;
+}
+.step-num::before{
+  content:"";width:22px;height:1.5px;flex:0 0 auto;
+  background:linear-gradient(90deg,var(--accent),transparent);
+}
+.step h3{font-size:1.04rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.925rem}
+@media (min-width:980px){
+  .steps::before{
+    content:"";position:absolute;top:30px;left:6%;right:6%;height:1px;z-index:0;
+    background:linear-gradient(90deg,transparent,rgba(56,189,248,.3) 15%,rgba(56,189,248,.3) 85%,transparent);
+  }
+  .step{z-index:1}
+}
+
+/* ---------- Abschlussruf ---------- */
+.cta-box{
+  position:relative;overflow:hidden;border-radius:var(--r-xl);
+  padding:clamp(32px,5vw,52px) clamp(24px,4vw,44px);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;
+  background:
+    radial-gradient(680px 320px at 12% 0%,rgba(56,189,248,.17),transparent 65%),
+    radial-gradient(560px 300px at 92% 110%,rgba(46,224,138,.13),transparent 62%),
+    linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-lg);
+}
+.cta-box::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(56,189,248,.55),transparent 42%,transparent 62%,rgba(46,224,138,.35));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.cta-text{position:relative;max-width:58ch}
+.cta-box h2{font-size:clamp(1.45rem,2.6vw,1.95rem);margin-bottom:11px}
+.cta-box p{color:var(--muted);font-size:1.01rem}
+.cta-box .btn{position:relative;padding:15px 26px;font-size:1rem}
+
+/* ---------- Fußzeile ---------- */
+.site-footer{border-top:1px solid var(--border);padding:34px 0;color:var(--muted-2);font-size:.885rem;background:linear-gradient(180deg,transparent,rgba(255,255,255,.015))}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+
+/* ---------- Einblenden beim Scrollen ---------- */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-in{opacity:1;transform:none}
+
+/* ---------- Umbrüche ---------- */
+@media (max-width:1000px){
+  .nav-links a{padding:9px 11px;font-size:.92rem}
+}
+@media (max-width:860px){
+  .burger{display:flex}
+  .nav{height:68px;gap:12px}
+  .nav-cta{display:none}
+  .nav-links{
+    position:fixed;top:68px;left:0;right:0;
+    flex-direction:column;gap:6px;
+    padding:16px var(--pad) 26px;
+    background:rgba(8,12,20,.97);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+    box-shadow:0 26px 50px -26px rgba(0,0,0,.95);
+    transform:translateY(-12px);opacity:0;visibility:hidden;
+    transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .24s ease,visibility .24s;
+  }
+  .nav.is-open .nav-links{transform:none;opacity:1;visibility:visible}
+  .nav-links a{
+    padding:13px 14px;border-radius:12px;font-size:1rem;
+    background:var(--surface);border:1px solid var(--border);color:var(--text);
+  }
+  .nav-links a::after{display:none}
+}
+@media (max-width:620px){
+  .hero-actions .btn{flex:1 1 100%}
+  .cta-box .btn{width:100%}
+  .metric-card{padding:19px}
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  html:focus-within{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+@media print{
+  body::before,body::after,.site-header,.burger{display:none!important}
+  body{background:#fff;color:#000}
+  .card,.step,.metric-card,.cta-box{border:1px solid #bbb;background:none;box-shadow:none}
+  .metric-value,.hero h1{color:#000!important;-webkit-text-fill-color:#000}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav" id="nav">
+    <a href="#" class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Nordwerk Ops</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#leistungen">Team-Modelle</a>
+      <a href="#ablauf">Aufbau</a>
+      <a href="#kontakt">Erstgespräch</a>
+    </nav>
+
+    <a href="#kontakt" class="btn btn-primary nav-cta">Kapazität anfragen</a>
+
+    <button class="burger" id="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="navLinks">
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="badge reveal">Operative Team-Infrastruktur • DACH &amp; International</span>
+      <h1 class="reveal">Spezialisierte Teams aufbauen, ohne interne Fixkosten aufzublähen.</h1>
+      <p class="hero-lede reveal">
+        Wir stellen geprüfte Fachkräfte und dedizierte Remote-Einheiten für Ihr Tagesgeschäft bereit –
+        voll integriert in Ihre Prozesse, steuerbar wie interne Abteilungen und flexibel in der Skalierung.
+      </p>
+
+      <div class="hero-actions reveal">
+        <a href="#kontakt" class="btn btn-primary">
+          Team-Konzept anfordern
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#leistungen" class="btn btn-secondary">
+          Modelle ansehen
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-card reveal">
+          <div class="metric-value">2–4 Wochen</div>
+          <div class="metric-label">Typische Startzeit bis zum einsatzbereiten Team</div>
+        </div>
+        <div class="metric-card reveal">
+          <div class="metric-value">100 %</div>
+          <div class="metric-label">Direkte Einbindung in Ihre Tools &amp; Steuerungslogik</div>
+        </div>
+        <div class="metric-card reveal">
+          <div class="metric-value">Skalierbar</div>
+          <div class="metric-label">Auf- und Abbau von Kapazitäten ohne Reibungsverluste</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leistungen">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Leistungsmodule für nachhaltige Kapazität</h2>
+        <p>
+          Ob einzelne Spezialisten oder komplette Arbeitseinheiten: Sie erhalten feste Ansprechpartner,
+          klare SLAs und volle Transparenz über Ergebnisse.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 16 11"/></svg>
+          </div>
+          <h3>Dedizierte Remote-Teams</h3>
+          <p>Aufbau fester internationaler Fach- und Projektteams, die exklusiv für Ihre Ziele arbeiten.</p>
+          <ul>
+            <li>Vorqualifizierte Talente &amp; Teamleads</li>
+            <li>Feste Arbeitszeiten &amp; Reporting-Rhythmus</li>
+            <li>Nahtlose Integration in Slack, Jira &amp; CRM</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18M10 12v2h4v-2"/></svg>
+          </div>
+          <h3>Operative &amp; Backoffice-Einheiten</h3>
+          <p>Entlastung Ihrer internen Mannschaft bei wiederkehrenden Prozessen, Support und Koordination.</p>
+          <ul>
+            <li>Standardisierte SOPs &amp; Qualitätssicherung</li>
+            <li>Planbare Kostenstruktur statt Überlastung</li>
+            <li>Schnelle Reaktion auf Auftragsspitzen</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11a8 8 0 1 0-16 0c0 6.5 8 11 8 11Z"/><circle cx="12" cy="10.5" r="2.8"/></svg>
+          </div>
+          <h3>Standort- &amp; Struktur-Setup</h3>
+          <p>Rechts- und prozesssichere Einbindung internationaler Mitarbeitender über erprobte Strukturen.</p>
+          <ul>
+            <li>Vertragliche &amp; arbeitsrechtliche Sauberkeit</li>
+            <li>Datenschutz- &amp; Sicherheitsstandards</li>
+            <li>Laufende Begleitung im Alltag</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ablauf">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>In vier Schritten zum arbeitsfähigen Team</h2>
+        <p>Schlank, nachvollziehbar und auf schnelle Wirksamkeit im operativen Alltag ausgelegt.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">SCHRITT 01</div>
+          <h3>Engpass &amp; Rollen klären</h3>
+          <p>Wir definieren Aufgabenprofile, Zielkenngrößen und benötigte Kompetenzen.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">SCHRITT 02</div>
+          <h3>Auswahl &amp; Matching</h3>
+          <p>Sie erhalten passende Kandidatenprofile und führen gezielte Fachgespräche.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">SCHRITT 03</div>
+          <h3>Setup &amp; Onboarding</h3>
+          <p>Zugänge, Kommunikationswege und erste Testaufgaben werden sauber aufgesetzt.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">SCHRITT 04</div>
+          <h3>Laufende Steuerung</h3>
+          <p>Kontinuierliches Qualitäts-Review und bedarfsgerechte Erweiterung des Teams.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div class="cta-text">
+          <h2>Welche Kapazität brauchen Sie als Nächstes?</h2>
+          <p>
+            Schildern Sie kurz Ihren aktuellen Bedarf – wir melden uns mit einem konkreten Aufbau-Vorschlag
+            inklusive Zeitplan und Kostenrahmen.
+          </p>
+        </div>
+        <a href="mailto:kontakt@nordwerk-ops.example" class="btn btn-primary">
+          Gespräch vereinbaren
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 Nordwerk Ops • Alle Rechte vorbehalten</div>
+    <div>Impressum • Datenschutz</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('burger');
+  var header = document.getElementById('siteHeader');
+
+  burger.addEventListener('click', function () {
+    var open = nav.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  document.getElementById('navLinks').addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      nav.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+      nav.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.focus();
+    }
+  });
+
+  var onScroll = function () {
+    header.classList.toggle('is-stuck', window.scrollY > 8);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var items = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var group = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.transitionDelay = Math.min(group, 4) * 70 + 'ms';
+      el.classList.add('is-in');
+      io.unobserve(el);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  items.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
