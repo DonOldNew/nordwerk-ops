@@ -1,4 +1,5 @@
 User-agent: *
-Disallow: /danke/
+Disallow: /es/gracias/
+Disallow: /thank-you/
 Allow: /
 Sitemap: https://nordwerkops.de/sitemap.xml
