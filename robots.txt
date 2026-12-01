@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /danke/
 Allow: /
-Sitemap: https://donoldnew.github.io/nordwerk-ops/sitemap.xml
+Sitemap: https://nordwerkops.de/sitemap.xml
