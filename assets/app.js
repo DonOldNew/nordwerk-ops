@@ -1,4 +1,7 @@
-/* Nordwerk Ops — mobiles Menü. Kein Framework, keine fremden Requests. */
+/* Nordwerk Ops — Menue und Formularfall.
+   Alle sichtbaren Zeichenketten kommen aus dem Markup, damit kein Deutsch
+   auf der englischen oder spanischen Fassung erscheint.
+   Frueher: mobiles Menue. Kein Framework, keine fremden Requests. */
 (function () {
   "use strict";
   var btn = document.querySelector(".burger");
@@ -8,7 +11,9 @@
   function setOpen(open) {
     nav.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", open ? "true" : "false");
-    btn.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+    btn.setAttribute("aria-label", open
+      ? (btn.getAttribute("data-close") || "Close menu")
+      : (btn.getAttribute("data-open") || "Open menu"));
   }
 
   btn.addEventListener("click", function () {
@@ -24,7 +29,7 @@
   });
 
   window.addEventListener("resize", function () {
-    if (window.innerWidth > 860 && nav.classList.contains("open")) setOpen(false);
+    if (window.innerWidth > 1000 && nav.classList.contains("open")) setOpen(false);
   });
 })();
 
@@ -40,10 +45,11 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!hinweis) return;
-      hinweis.innerHTML =
-        'Für dieses Formular ist noch kein Empfangspunkt eingerichtet, Ihre Nachricht würde verloren gehen. ' +
-        'Bitte schreiben Sie direkt an <a href="mailto:' + (form.dataset.mail || "") + '">' +
-        (form.dataset.mail || "die angegebene Adresse") + '</a> — wir antworten genauso schnell.';
+      var mail = form.dataset.mail || "";
+      var text = form.dataset.fallback ||
+        "This form has no receiving endpoint yet, so your message would be lost. " +
+        "Please write to {mail} directly \u2014 you get the same answer just as fast.";
+      hinweis.innerHTML = text.replace("{mail}", '<a href="mailto:' + mail + '">' + mail + "</a>");
       hinweis.setAttribute("role", "alert");
       hinweis.scrollIntoView({ block: "center" });
     });

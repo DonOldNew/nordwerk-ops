@@ -6,7 +6,8 @@
 <title>Agendar una llamada | Nordwerk Ops</title>
 <meta name="description" content="Treinta minutos, sin discurso de venta: describa el cuello de botella y reciba una evaluación de modelo, plazos y rango de costes — incluido un no honesto cuando montar no es la respuesta.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#111113">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15141a" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://nordwerkops.de/es/contacto/">
 <link rel="alternate" hreflang="es" href="https://nordwerkops.de/es/contacto/">
 <link rel="alternate" hreflang="en" href="https://nordwerkops.de/contact/">
@@ -19,6 +20,8 @@
 <meta property="og:locale" content="es_419">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -26,7 +29,7 @@
 <header>
   <div class="container nav">
     <a class="brand" href="../../es/"><span class="brand-dot" aria-hidden="true"></span>Nordwerk Ops</a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">
+    <button class="burger" type="button" data-open="Abrir menú" data-close="Cerrar menú" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">
       <span></span><span></span><span></span>
     </button>
     <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
@@ -77,7 +80,7 @@
         <div class="card">
           <h3>Enviar una solicitud</h3>
           <p>Campos breves, un mensaje. Respondemos en un día laborable.</p>
-          <form class="form" method="post" action="" id="anfrage" data-mail="hello@nordwerkops.de">
+          <form class="form" method="post" action="" id="anfrage" data-mail="hello@nordwerkops.de" data-fallback="Este formulario todavía no tiene un punto de recepción, así que su mensaje se perdería. Escríbanos directamente a {mail} — recibe la misma respuesta igual de rápido.">
             <div class="field">
               <label for="f-name">Nombre</label>
               <input id="f-name" name="name" type="text" autocomplete="name" required>

@@ -6,7 +6,8 @@
 <title>Planning the overlap window: LATAM, Europe and the US | Nordwerk Ops</title>
 <meta name="description" content="How many shared hours a role actually needs, what each Latin American country gives you against European and US working days, and why the clock change breaks teams twice a year.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#111113">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15141a" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://nordwerkops.de/insights/time-zone-overlap/">
 <link rel="alternate" hreflang="en" href="https://nordwerkops.de/insights/time-zone-overlap/">
 <link rel="alternate" hreflang="es" href="https://nordwerkops.de/es/recursos/franja-horaria-comun/">
@@ -19,6 +20,8 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -26,7 +29,7 @@
 <header>
   <div class="container nav">
     <a class="brand" href="../../"><span class="brand-dot" aria-hidden="true"></span>Nordwerk Ops</a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+    <button class="burger" type="button" data-open="Open menu" data-close="Close menu" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
     <nav class="nav-links" id="nav-links" aria-label="Main navigation">
