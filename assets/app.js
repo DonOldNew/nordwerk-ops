@@ -44,14 +44,32 @@
   if (!ziel) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!hinweis) return;
       var mail = form.dataset.mail || "";
-      var text = form.dataset.fallback ||
-        "This form has no receiving endpoint yet, so your message would be lost. " +
-        "Please write to {mail} directly \u2014 you get the same answer just as fast.";
-      hinweis.innerHTML = text.replace("{mail}", '<a href="mailto:' + mail + '">' + mail + "</a>");
-      hinweis.setAttribute("role", "alert");
-      hinweis.scrollIntoView({ block: "center" });
+      if (form.elements.website && form.elements.website.value) return;
+      var v = function (n) {
+        var el = form.elements[n];
+        return el && el.value ? String(el.value).trim() : "";
+      };
+      var betreff = (form.dataset.subject || "Enquiry") + " \u2014 " + (v("company") || v("name"));
+      var zeilen = [
+        (form.dataset.lName || "Name") + ": " + v("name"),
+        (form.dataset.lCompany || "Company") + ": " + v("company"),
+        (form.dataset.lMail || "Email") + ": " + v("email"),
+        (form.dataset.lNeed || "Subject") + ": " + v("need"),
+        "",
+        v("message")
+      ];
+      var href = "mailto:" + mail +
+        "?subject=" + encodeURIComponent(betreff) +
+        "&body=" + encodeURIComponent(zeilen.join("\n"));
+      if (hinweis) {
+        var text = form.dataset.fallback || "";
+        if (text) {
+          hinweis.innerHTML = text.replace("{mail}", '<a href="mailto:' + mail + '">' + mail + "</a>");
+          hinweis.setAttribute("role", "status");
+        }
+      }
+      window.location.href = href;
     });
   }
 })();
