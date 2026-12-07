@@ -1,15 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Nordwerk Ops">
   <style>
-    .feld { fill: #faf8f4; }
     .zeichen { fill: #1b1a17; }
-    .strich { fill: #9a3b22; }
-    @media (prefers-color-scheme: dark) {
-      .feld { fill: #15141a; }
-      .zeichen { fill: #f2eee6; }
-      .strich { fill: #c4603f; }
-    }
+    @media (prefers-color-scheme: dark) { .zeichen { fill: #f2eee6; } }
   </style>
-  <rect class="feld" width="32" height="32"/>
-  <path class="zeichen" transform="translate(6.5955 22.3) scale(0.025875 -0.025875)" d="M28 0V54L135 69H164L292 54V0ZM113 0V631H178V329V0ZM436 604V657H699V604L598 589H570ZM530 -2 165 519H161L109 597L37 603V657H264L567 229L550 223V371V657H614V-2Z"/>
-  <rect class="strich" x="6" y="24.9" width="20" height="2"/>
+  <path class="zeichen" transform="translate(2.4 29) scale(0.0396 -0.0396)" d="M28 0V54L135 69H164L292 54V0ZM113 0V631H178V329V0ZM436 604V657H699V604L598 589H570ZM530 -2 165 519H161L109 597L37 603V657H264L567 229L550 223V371V657H614V-2Z"/>
 </svg>
