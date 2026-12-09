@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /es/gracias/
 Disallow: /thank-you/
 Allow: /
-Sitemap: https://nordwerkops.de/sitemap.xml
+Sitemap: https://northsteadops.com/sitemap.xml
